@@ -264,4 +264,8 @@ main > section > * { position: relative; z-index: 1; }
 .flowers__veins { stroke-width: .7; opacity: .75; }
 .flowers__dot { fill: var(--pencil-mid); stroke: none; }
 .flowers__speckle { fill: none; stroke-width: 2; stroke-dasharray: .1 5; }
+/* Smaller screens: slide the flowers inwards so the stem shows, passing behind the content where they meet. */
+@media (max-width: 1279px) { .flowers { --offset: calc(var(--width) * -.2); } }
+@media (max-width: 900px) { .flowers { --offset: calc(var(--width) * -.35); } }
+@media (max-width: 640px) { .flowers { --offset: calc(var(--width) * -.39); opacity: .45; } } /* softer, to keep text readable */
 @media print { .flower-bed { display: none; } }

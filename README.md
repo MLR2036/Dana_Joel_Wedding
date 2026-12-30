@@ -1,13 +1,14 @@
 # Dana & Joel — wedding site
 
 One page: landing photo → the day → RSVP → travel & stay.
-Plain HTML, CSS and JavaScript, hosted free on GitHub Pages. RSVPs go to a Google Sheet through a small Google Apps Script, which also emails each guest a confirmation.
+Plain HTML, CSS and JavaScript, hosted free on GitHub Pages. RSVPs go to a Google Sheet through a small Google Apps Script, which also emails a confirmation to whoever sent the reply.
 
 ```
 index.html          the whole site
 css/styles.css      colours, type and layout (from the Wedding Site design system)
-js/rsvp.js          the RSVP form: show/hide fields, checks, sending, thank-you
-images/hero.jpg     your landing photo (add this)
+js/rsvp.js          the RSVP form: adding people, checks, review, sending, thank-you
+js/flowers.js       the side flowers that grow and bloom on scroll
+images/hero.jpg     the landing photo
 apps-script/Code.gs the RSVP receiver. Copy it into Google Apps Script; GitHub never runs it
 ```
 
@@ -32,9 +33,9 @@ Create a Google account just for the wedding (e.g. `danaandjoel.wedding@gmail.co
 
 > Changed the script later? Use **Deploy → Manage deployments → ✏️ → Version: New version → Deploy**. That keeps the same URL. "New deployment" makes a new URL, and you'd have to update `rsvp.js` again.
 
-## 4. Add your photo
+## 4. The landing photo
 
-Save a landscape photo as `images/hero.jpg`, about 2000px wide and under 500 KB. Pick one with calm space in the middle for the names. Until it's there, a soft green background shows.
+The landing photo is `images/hero.jpg`: a landscape photo with both faces in the upper part. The text sits along the bottom, so a replacement should be framed the same way. Aim for about 2000px wide and under 500 KB, and remove location data first, because the repo is public. If the faces sit differently, adjust the `69%` (phones) and `50% 10%` (wide screens) positions under `.hero__photo` in `css/styles.css`.
 
 ## 5. Publish on GitHub Pages
 
@@ -76,8 +77,9 @@ Optional: a custom domain such as `danaandjoel.co.uk`. Buy it, then add it under
 
 ## Test it
 
-Open the live site and send a reply to yourself, once accepting and once declining. Check that:
-- a row appears in the sheet,
+Open the live site and send a reply to yourself, once accepting with a child added and once declining. Check that:
+- the review step lists everyone correctly,
+- one row per person appears in the sheet,
 - the confirmation email arrives (check spam the first time),
 - after accepting, the page scrolls down to Travel.
 
@@ -85,9 +87,10 @@ Then delete your test rows.
 
 ## Using the sheet
 
-- **Possible duplicate** is filled in when the same name *and* email reply again. Couples sharing one email address are not flagged. Keep the latest reply and delete the earlier one.
+- Each person gets their own row. **Reply sent by** shows who replied for them, and **Child's meal** says "Yes" for children who need one.
+- **Possible duplicate** is filled in when the same name *and* email reply again. Families sharing one email address are not flagged. Keep the latest reply and delete the earlier one.
 - **Email sent** shows whether the confirmation went out. Gmail lets a script send about 100 emails a day, which is plenty here.
-- Use **Data → Create a filter** to filter by Attending or Meal for the caterers.
+- Use **Data → Create a filter** to filter by Attending, Child's meal or Allergies / dietary for the caterers.
 
 ## Updating the script
 
@@ -102,13 +105,13 @@ Whenever `apps-script/Code.gs` changes, the copy in Google has to be updated by 
 The script's web address has to be public, so it treats every reply as untrusted:
 
 - **Formula injection:** answers starting with `=`, `+`, `-` or `@` are stored as plain text, never run as formulas.
-- **Email misuse:** confirmations never repeat text the guest typed, only a cleaned first name and the meal choice. Nobody can use the form to send their own message from your Gmail.
-- **Rate limits:** at most 4 replies per email address and 40 replies site-wide per hour. Above that, guests are asked to try again later. Confirmations also stop when Gmail's daily quota runs low, and the sheet shows "Not sent".
-- **Strict checks:** email addresses, meal and attendance values are checked again in the script. Invisible characters are stripped, and anything oversized is rejected.
+- **Email misuse:** confirmations never repeat text the guest typed, only the sender's cleaned first name. Other people are counted, not named. Nobody can use the form to send their own message from your Gmail.
+- **Rate limits:** at most 10 people per reply, 4 replies per email address and 40 replies site-wide per hour. Above that, guests are asked to try again later. Confirmations also stop when Gmail's daily quota runs low, and the sheet shows "Not sent".
+- **Strict checks:** email addresses and attendance values are checked again in the script. Invisible characters are stripped, and anything oversized is rejected.
 - **Least access:** `@OnlyCurrentDoc` limits the script to the RSVP spreadsheet.
 - **Honeypot:** a hidden field catches simple bots.
 
-To change the limits, edit the numbers at the top of `Code.gs`.
+To change the limits, edit the numbers at the top of `Code.gs`. The 10-person limit is also `MAX_PEOPLE` in `js/rsvp.js`; change both.
 
 ## Privacy
 
@@ -118,4 +121,4 @@ To change the limits, edit the numbers at the top of `Code.gs`.
 
 ## Still placeholders
 
-Venue, date, times, dress code, taxi number, hotels, prices, the `DANAJOEL` booking code and the "Book a room" links are all examples. Swap in the real details in `index.html` and at the top of `Code.gs`.
+Venue, date, times, order of the day, dress code, parking, taxi companies and numbers, hotels, prices, the `DANAJOEL` booking code, the "Book a room" links and the additional information are all examples. Swap in the real details in `index.html` and at the top of `Code.gs`.

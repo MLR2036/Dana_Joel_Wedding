@@ -7,13 +7,14 @@
   <meta name="description" content="Dana and Joel are getting married. Details, RSVP and travel.">
   <!-- Keep the site out of search engines: only people with the link should find it. -->
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#5f7161">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235f7161'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-style='italic' font-size='40' text-anchor='middle' fill='%23faf7f2'%3E%26%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#a1d99b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a1d99b'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-style='italic' font-size='40' text-anchor='middle' fill='%231f2d20'%3E%26%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@400;500&display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/rsvp.js" defer></script>
+  <script src="js/flowers.js" defer></script>
 </head>
 <body>
 
@@ -35,10 +36,9 @@
   </header>
 
   <main>
-    <!-- 2. The day -->
+    <!-- 2. The details -->
     <section class="details" id="details">
-      <p class="eyebrow muted">The day</p>
-      <h2 class="section-title">Ceremony <span class="amp">&amp;</span> Reception</h2>
+      <h2 class="section-title">The Details</h2>
       <div class="details__grid">
         <article class="detail">
           <p class="eyebrow muted">When</p>
@@ -59,12 +59,15 @@
           <h3>Garden formal</h3>
           <p>The ceremony is outdoors on the lawn.</p>
           <p class="muted">Flat shoes recommended.</p>
+          <p class="muted">Please see additional information.</p>
         </article>
       </div>
       <div class="details__cta">
         <div class="details__links">
-          <a class="btn" href="#rsvp">RSVP</a>
+          <a class="btn btn--ghost" href="#rsvp">RSVP</a>
           <a class="btn btn--ghost" href="#travel">Travel &amp; stay</a>
+          <a class="btn btn--ghost" href="#schedule">Order of the day</a>
+          <a class="btn btn--ghost" href="#information">Additional information</a>
         </div>
         <small>Please reply by 1 March 2027</small>
       </div>
@@ -76,7 +79,7 @@
         <div class="rsvp__head">
           <p class="eyebrow">Kindly reply</p>
           <h2>RSVP</h2>
-          <p>Please reply by 1 March 2027. Each guest replies separately, so couples, please send one reply each.</p>
+          <p>Please reply by 1 March 2027. You can reply for your whole family or group in one go.</p>
         </div>
 
         <div class="thanks" id="rsvp-thanks" hidden tabindex="-1" aria-live="polite">
@@ -88,59 +91,16 @@
 
         <form class="form" id="rsvp-form" novalidate>
           <div class="field">
-            <label class="label" for="name">Full name</label>
-            <input class="input" id="name" name="name" autocomplete="name" maxlength="120" required>
-            <span class="error-msg" id="name-error" hidden>Please add your full name.</span>
-          </div>
-          <div class="field">
-            <label class="label" for="email">Email</label>
-            <input class="input" id="email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="email-hint">
-            <span class="hint" id="email-hint">We'll send your confirmation here, and only use it for updates about the day.</span>
+            <label class="label" for="email">Your email</label>
+            <input class="input" id="email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="email-hint email-error">
+            <span class="hint" id="email-hint">We'll send one confirmation here, and only use it for updates about the day.</span>
             <span class="error-msg" id="email-error" hidden>Please check your email address so we can send your confirmation.</span>
           </div>
 
-          <hr class="divider">
+          <div class="people" id="people"></div>
 
-          <fieldset>
-            <legend>Will you be joining us?</legend>
-            <div class="options">
-              <label class="option"><input type="radio" name="attending" value="yes" required> Joyfully accepts</label>
-              <label class="option"><input type="radio" name="attending" value="no"> Regretfully declines</label>
-            </div>
-            <span class="error-msg" id="attending-error" hidden>Please let us know if you can come.</span>
-          </fieldset>
-
-          <p class="hint" id="decline-note" hidden>We'll miss you! Just send your reply and we'll know.</p>
-
-          <fieldset id="meal-group">
-            <legend>Your meal</legend>
-            <div class="options">
-              <label class="option option--meal">
-                <input type="radio" name="meal" value="Meat" required aria-describedby="meal-meat-desc">
-                <span class="option__text">
-                  <span class="option__title">Meat</span>
-                  <span class="option__desc" id="meal-meat-desc">Slow-roasted lamb with rosemary, dauphinoise potatoes and spring greens</span>
-                </span>
-              </label>
-              <label class="option option--meal">
-                <input type="radio" name="meal" value="Vegetarian" aria-describedby="meal-veg-desc">
-                <span class="option__text">
-                  <span class="option__title">Vegetarian</span>
-                  <span class="option__desc" id="meal-veg-desc">Wild mushroom and spring pea risotto with crispy sage and lemon</span>
-                </span>
-              </label>
-            </div>
-            <span class="error-msg" id="meal-error" hidden>Please choose your meal.</span>
-            <div class="allergy">
-              <label class="check"><input type="checkbox" id="has-allergy" name="hasAllergy" aria-controls="allergy-detail" aria-expanded="false"> I have allergies or dietary requirements</label>
-              <div class="reveal" id="allergy-detail" hidden>
-                <label class="label" for="allergy">Please tell us about them</label>
-                <textarea class="textarea" id="allergy" name="allergy" maxlength="500" placeholder="e.g. tree nuts, coeliac" aria-describedby="allergy-privacy"></textarea>
-                <span class="hint" id="allergy-privacy">We'll only share this with our caterers, and we'll delete it after the wedding.</span>
-                <span class="error-msg" id="allergy-error" hidden>Please tell us what to avoid, or untick the box.</span>
-              </div>
-            </div>
-          </fieldset>
+          <button class="btn btn--ghost" type="button" id="add-person">+ Add another person</button>
+          <p class="hint form-note" id="people-limit" hidden>That's the most we can take in one reply. Please send another reply for anyone else.</p>
 
           <!-- Honeypot: hidden from people. Bots fill it in; replies with it filled are dropped. -->
           <div class="hp" aria-hidden="true">
@@ -148,9 +108,58 @@
             <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
           </div>
 
-          <p class="error-msg form-error" id="form-error" role="alert" hidden></p>
-          <button class="btn" type="submit" id="rsvp-submit">Send reply</button>
+          <button class="btn" type="submit">Review your reply</button>
         </form>
+
+        <!-- One person on the form. js/rsvp.js copies this for the sender and everyone they add. -->
+        <template id="person-template">
+          <fieldset class="person">
+            <legend class="person__title"></legend>
+            <button class="link-btn person__remove" type="button" data-part="remove">Remove</button>
+
+            <div class="field">
+              <label class="label">Full name
+                <input class="input" data-part="name" maxlength="120" required>
+              </label>
+              <span class="error-msg" data-part="name-error" hidden>Please add their full name.</span>
+            </div>
+
+            <fieldset>
+              <legend data-part="attending-question">Will they be joining us?</legend>
+              <div class="options">
+                <label class="option"><input type="radio" value="yes" data-part="attending" required> Joyfully accepts</label>
+                <label class="option"><input type="radio" value="no" data-part="attending"> Regretfully declines</label>
+              </div>
+              <span class="error-msg" data-part="attending-error" hidden>Please let us know if they can come.</span>
+            </fieldset>
+
+            <div class="person__meal" data-part="meal">
+              <label class="check" data-part="child-option"><input type="checkbox" data-part="child"> Child meal required</label>
+              <fieldset>
+                <legend>Food</legend>
+                <p>The day will be fully vegetarian/vegan.</p>
+                <label><span data-part="dietary-question">If they have any extra dietary requirements on top of this, please tell us below.</span>
+                  <textarea class="textarea" data-part="dietary" maxlength="500" placeholder="e.g. tree nuts, coeliac"></textarea>
+                </label>
+                <span class="hint">We'll only share this with our caterers, and we'll delete it after the wedding.</span>
+              </fieldset>
+            </div>
+          </fieldset>
+        </template>
+
+        <div class="review" id="rsvp-review" hidden>
+          <div class="review__head">
+            <h3 id="review-title" tabindex="-1">Check your reply</h3>
+            <p>Nothing has been sent yet. Is everything right?</p>
+          </div>
+          <ul class="review__list" id="review-list"></ul>
+          <p class="review__email">We'll email your confirmation to <strong id="review-email"></strong></p>
+          <p class="error-msg form-error" id="form-error" role="alert" hidden></p>
+          <div class="review__actions">
+            <button class="btn btn--ghost" type="button" id="review-back">Go back and change</button>
+            <button class="btn" type="button" id="rsvp-send">Send reply</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -159,30 +168,21 @@
       <div class="travel__head">
         <p class="eyebrow muted">Getting there</p>
         <h2 class="section-title">Travel <span class="amp">&amp;</span> Stay</h2>
-        <p class="travel__intro">Hartwell House is just outside Aylesbury, about an hour from London. Here's everything you need to get there and somewhere to rest afterwards.</p>
+        <p class="travel__intro">Hartwell House is just outside Aylesbury. Here's everything you need to get there and somewhere to rest afterwards.</p>
       </div>
 
-      <div class="travel__ways">
-        <article class="way">
-          <p class="eyebrow muted">By car</p>
-          <h3>Driving</h3>
-          <dl class="facts">
-            <div><dt>Address</dt><dd>Oxford Road, Aylesbury HP17 8NR</dd></div>
-            <div><dt>From London</dt><dd>About 1 hr 15 min via the M40 or A41</dd></div>
-            <div><dt>Parking</dt><dd>Free on site. Cars may stay overnight and be collected by 11:00 am the next day.</dd></div>
-          </dl>
-          <a class="btn btn--ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hartwell+House+Aylesbury+HP17+8NR" target="_blank" rel="noopener">Get directions</a>
-        </article>
-        <article class="way">
-          <p class="eyebrow muted">By train</p>
-          <h3>Rail</h3>
-          <dl class="facts">
-            <div><dt>Nearest station</dt><dd>Aylesbury, about 10 minutes away by taxi</dd></div>
-            <div><dt>From London</dt><dd>Direct trains from Marylebone, about 1 hour</dd></div>
-            <div><dt>Taxis</dt><dd>Book ahead for the evening: Vale Cars, 01296 000 000</dd></div>
-          </dl>
-          <a class="btn btn--ghost" href="https://www.nationalrail.co.uk/" target="_blank" rel="noopener">Plan your journey</a>
-        </article>
+      <div class="parking">
+        <h3>Parking</h3>
+        <p>Free on site. Cars may stay overnight and be collected by 11:00 am the next day.</p>
+        <a class="btn btn--ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hartwell+House+Aylesbury+HP17+8NR" target="_blank" rel="noopener">Get directions</a>
+        <div class="carriages">
+          <h3>Carriages by midnight</h3>
+          <p>Please book your taxi home in advance. Local firms:</p>
+          <ul class="taxis">
+            <li>Taxi company 1 <a href="tel:+441632960001">01632 960 001</a></li>
+            <li>Taxi company 2 <a href="tel:+441632960002">01632 960 002</a></li>
+          </ul>
+        </div>
       </div>
 
       <div class="travel__head travel__head--sub">
@@ -216,6 +216,74 @@
           <a href="#">Book a room →</a>
         </article>
       </div>
+    </section>
+
+    <!-- 5. Order of the day -->
+    <section class="schedule" id="schedule">
+      <h2 class="section-title">Order of the Day</h2>
+      <ol class="schedule__list">
+        <li class="schedule__item">
+          <p class="schedule__time">1:30 pm</p>
+          <div>
+            <h3>Guests arrive</h3>
+            <p class="muted">Find your seat on the lawn</p>
+          </div>
+        </li>
+        <li class="schedule__item">
+          <p class="schedule__time">2:00 pm</p>
+          <div>
+            <h3>Ceremony</h3>
+            <p class="muted">Outdoors, weather permitting</p>
+          </div>
+        </li>
+        <li class="schedule__item">
+          <p class="schedule__time">2:45 pm</p>
+          <div>
+            <h3>Drinks and photographs</h3>
+            <p class="muted">On the terrace</p>
+          </div>
+        </li>
+        <li class="schedule__item">
+          <p class="schedule__time">4:00 pm</p>
+          <div>
+            <h3>Reception</h3>
+            <p class="muted">Dinner and speeches</p>
+          </div>
+        </li>
+        <li class="schedule__item">
+          <p class="schedule__time">7:30 pm</p>
+          <div>
+            <h3>First dance</h3>
+            <p class="muted">Then dancing for everyone</p>
+          </div>
+        </li>
+        <li class="schedule__item">
+          <p class="schedule__time">9:00 pm</p>
+          <div>
+            <h3>Evening food</h3>
+            <p class="muted">Something to keep you going</p>
+          </div>
+        </li>
+        <li class="schedule__item">
+          <p class="schedule__time">Midnight</p>
+          <div>
+            <h3>Carriages</h3>
+            <p class="muted">Time to head home</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 6. Additional information -->
+    <section class="information" id="information">
+      <h2 class="section-title">Additional Information</h2>
+      <ul class="information__list">
+        <li>Gifts: details to follow</li>
+        <li>Children: details to follow</li>
+        <li>Photography: details to follow</li>
+        <li>Accessibility: details to follow</li>
+        <li>Who to contact on the day: details to follow</li>
+      </ul>
     </section>
   </main>
 
